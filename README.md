@@ -72,7 +72,7 @@ TEYZIX_SUMMARIZER/
 
 ## 🛠️ Technologies Used
 
-* Python 3.x
+* Python 3.14.5
 * Streamlit
 * SpaCy
 * PyPDF
