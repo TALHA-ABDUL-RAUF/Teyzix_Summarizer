@@ -1,0 +1,304 @@
+AWS Whitepaper
+Development and Test on Amazon Web 
+Services
+Copyright © 2026 Amazon Web Services, Inc. and/or its aﬃliates. Development and Test on Amazon Web Services AWS Whitepaper
+Development and Test on Amazon Web Services: AWS Whitepaper
+Copyright © 2026 Amazon Web Services, Inc. and/or its aﬃliates. Development and Test on Amazon Web Services AWS Whitepaper
+Table of Contents
+.......................................................................................................................................................... 4
+Project management tools ......................................................................................................................... 4
+On-demand development environments ................................................................................................ 8
+Stopping vs. ending Amazon EC2 instances ...................................................................................... 9
+Integrating with AWS APIs and IDE enhancements ............................................................................ 10
+Build phase .................................................................................................................................... 12
+Schedule builds ........................................................................................................................................... 17
+Provisioning complete environments ............................................................................................... 18
+Load testing ................................................................................................................................................ 18
+Network load testing ........................................................................................................................... 20
+Load testing for AWS ........................................................................................................................... 20
+Cost optimization with Spot instances ............................................................................................ 21
+User acceptance testing ............................................................................................................................ 21
+Side-by-side testing ................................................................................................................................... 29
+Notices ............................................................................................................................................ 30
+iii
+Development and Test on Amazon Web Services AWS Whitepaper
+AWS Glossary ................................................................................................................................. 32
+iv
+Development and Test on Amazon Web Services AWS Whitepaper
+This whitepaper is for historical reference only. v
+Development and Test on Amazon Web Services AWS Whitepaper
+Development and Test on Amazon Web Services
+Publication date: June 29, 2021 (Document revisions) Abstract
+This whitepaper describes how Amazon Web Services (AWS) adds value in the various phases of the 
+software development cycle, with speciﬁc focus on development and test. For the development 
+phase, this whitepaper:
+• Shows you how to use AWS for managing version control
+• Describes project management tools, the build process, and environments hosted on AWS
+• Illustrates best practices
+For the test phase, this whitepaper describes how to manage test environments and run various 
+kinds of tests, including load testing, acceptance testing, fault tolerance testing, and so on. Using the AWS Well-Architected Tool, available at no charge in the AWS 
+Management Console, you can review your workloads against these best practices by answering a 
+set of questions for each pillar. Abstract 1
+Development and Test on Amazon Web Services AWS Whitepaper
+Introduction
+Organizations write software for various reasons, ranging from core business needs (when the 
+organization is a software vendor) to customizing or integrating software. The software lifecycle typically consists of the following main elements:
+Elements of the software lifecycle
+Introduction 2
+Development and Test on Amazon Web Services AWS Whitepaper
+This whitepaper covers aspects of the development, build, and test phases. By provisioning only the resources needed for the duration of development phases, test runs, or 
+complete test campaigns, your company can achieve important savings compared to investing 
+up front in traditional hardware. In addition to those economic beneﬁts, AWS also 
+oﬀers signiﬁcant operational advantages, such as the ability to set up a development and test 
+infrastructure in a matter of minutes rather than weeks or months, and to scale capacity up and 
+down to provide the IT resources needed, only when they are needed. For the testing phase, this document discusses 
+how to set up test environments in an automated fashion, and how to run various types of tests, 
+including side-by-side tests, load tests, stress tests, resilience tests, and more. Introduction 3
+Development and Test on Amazon Web Services AWS Whitepaper
+Development phase
+Regardless of team size, software type being developed, or project duration, development tools 
+are mandatory to rationalize the process, coordinate eﬀorts, and centralize production. Operating such 
+tools on AWS not only relieves your development team from low-level system maintenance tasks 
+such as network conﬁguration, hardware setup, and so on, but also facilitates the completion of 
+more complex tasks. Building a source code repository on AWS involves creating an AWS CodeCommit repository. The web components can be installed 
+Source code repository 4
+Development and Test on Amazon Web Services AWS Whitepaper
+on Amazon Elastic Compute Cloud (Amazon EC2), with the database using Amazon Relational 
+Database Service (Amazon RDS) for data storage. To facilitate proper durability and restoration, Amazon Relational Database Service (Amazon RDS) 
+oﬀers an easy way to set up, operate, and scale a relational database in AWS. Project management tools 5
+Development and Test on Amazon Web Services AWS Whitepaper
+Optionally An elastic IP address provides a static endpoint to an Amazon EC2 instance
+Note
+: For even quicker and easier deployment, many project management tools are available 
+from the AWS Marketplace or as Amazon Machine Images. As your development team grows or adds more tools to the project management instance, you 
+might require extra capacity for both the web application instance and the DB instance. In AWS, 
+Project management tools 6
+Development and Test on Amazon Web Services AWS Whitepaper
+scaling instances vertically is an easy and straightforward operation. Amazon RDS DB instances can scale compute and memory resources 
+with a few clicks on the AWS Management Console. Use Elastic Load Balancing to distribute the load across all application nodes
+When you want to quickly set up a software development project on AWS and don’t want to 
+conﬁgure custom project management tools on EC2, you can use AWS CodeStar. With the AWS CodeStar project dashboard, you can 
+easily track your entire software development process, from a backlog work item to production 
+code deployment. Project management tools 7
+Development and Test on Amazon Web Services AWS Whitepaper
+On-demand development environments
+Developers primarily use their local laptops or desktops to run their development environments. For such cases, you can prepare and conﬁgure development environments with 
+required tools (development tools, source control, unit test suites, IDEs, and so on), and then 
+bundle them as AMIs. Amazon 
+WorkSpaces enables you to provision virtual, cloud-based Microsoft Windows or Amazon Linux 
+desktops for your users to run IDEs using your favorite applications such as Visual Studio, IntelliJ, 
+Eclipse, AWS CLI, AWS SDK tools, Visual Studio Code, Eclipse, Atom, and many more. For more complex working environments, AWS CloudFormation makes 
+On-demand development environments 8
+Development and Test on Amazon Web Services AWS Whitepaper
+it easy to set up collections of AWS resources. The following diagram shows a deployment where development environments are running on 
+Amazon EC2 instances within an Amazon VPC. Development environments running on Amazon EC2 instances within an Amazon VPC
+Stopping vs. ending Amazon EC2 instances
+Whenever development environments are not used; for example, during the hours when you are 
+not working, or when a speciﬁc project is on hold, you can easily shut them down to save resources 
+and cost. Ending the instances, which is roughly equivalent to discarding the operating system
+Stopping vs. ending Amazon EC2 instances 9
+Development and Test on Amazon Web Services AWS Whitepaper
+When you stop an instance (possible for Amazon EBS−backed AMIs), the compute resources are 
+released and no further hourly charges for the instance apply. If you use AWS Cloud9 IDE, the EC2 instance that AWS Cloud9 connects to by default stops 30 
+minutes after you close the IDE, and restarts automatically when you open the IDE. If you chose to run your development environments on EC2 instances, you can use AWS Instance 
+Scheduler to automatically stop your instances during weekends or non- working schedules. Integrating with AWS APIs and IDE enhancements
+With AWS, you can now code against and control IT infrastructure, either if the target platform 
+of your project is AWS, or if the project is about orchestrating resources in AWS. For such cases, 
+you can use the various AWS SDKs to easily integrate their applications with AWS APIs, taking the 
+complexity out of coding directly against a web service interface and dealing with details around 
+authentication, retries, error handling, and so on. AWS also oﬀers IDE tools that make it easier for you to interact with AWS from within your IDEs, 
+such as:
+• AWS Toolkit for Visual Studio
+Integrating with AWS APIs and IDE enhancements 10
+Development and Test on Amazon Web Services AWS Whitepaper
+• AWS Toolkit for VS Code
+• AWS Toolkit for Eclipse
+• AWS Toolkit for IntelliJ IDEA
+• AWS Toolkit for PyCharm
+• AWS Toolkit for Azure DevOps
+• AWS Toolkit for Rider
+• AWS Toolkit for WebStorm
+For developing and building Serverless applications, AWS oﬀers the Serverless Application 
+Model (AWS SAM) open-source framework, which can be used with the AWS toolkits mentioned 
+previously.
+Integrating with AWS APIs and IDE enhancements 11
+Development and Test on Amazon Web Services AWS Whitepaper
+Build phase
+The process of building an application involves many steps, including compilation, resource 
+generation, and packaging. Every time 
+Schedule builds 12
+Development and Test on Amazon Web Services AWS Whitepaper
+a new build is requested by the development team or triggered by a new commit to the source 
+code repository, AWS CodeBuild creates a temporary compute container of the class deﬁned in 
+the build project and immediately processes each build as submitted. Amazon SQS makes 
+it easy to create an automated build workﬂow, working in close conjunction with Amazon EC2 
+and other AWS infrastructure services. The following diagram summarizes this scenario:
+On-demand builds 13
+Development and Test on Amazon Web Services AWS Whitepaper
+Amazon CloudWatch can monitor the number of messages in the build queue and notify Auto Scaling 
+that more or less capacity is needed
+Storing build artifacts
+Every time you produce a build, you need to store the output somewhere. thereby 
+Storing build artifacts 14
+Development and Test on Amazon Web Services AWS Whitepaper
+improving the end user experience. Storing build artifacts 15
+Development and Test on Amazon Web Services AWS Whitepaper
+Testing phase
+Tests are a critical part of software development. Test teams face the same 
+challenges as development teams: the need for enough IT resources, but only during the limited 
+duration of the test runs. You can create and manage test environments programmatically using the AWS APIs, CLI tools, or 
+AWS SDKs. Tasks that require human intervention in classic environments (allocating a new server, 
+allocating and attaching storage, allocating a database, and so on) can be fully automated on AWS 
+using AWS CodePipeline and AWS CloudFormation. Automating test environments 16
+Development and Test on Amazon Web Services AWS Whitepaper
+Automation makes test teams more eﬃcient by removing the eﬀort of creating and initializing test 
+environments, and less error prone by limiting human intervention during
+the creation of those environments. From that time, every time you need a test database for a 
+test environment, you can create one as an Amazon RDS instance from that initial snapshot. Provisioning instances 17
+Development and Test on Amazon Web Services AWS Whitepaper
+Provisioning complete environments
+While you can create complex test environments containing multiple instances using the AWS APIs, 
+command line tools, or the AWS Management Console, AWS CloudFormation makes it even easier 
+to create a collection of related AWS resources and provision them in an orderly and predictable 
+fashion. AWS CloudFormation templates also support parameters that can be used to specify a speciﬁc 
+software version to be loaded, the Amazon EC2 instance sizes for the test environment, the dataset 
+to be used for the databases, and so on. You 
+can now use the AWS Cloud Development Kit (AWS CDK) (AWS CDK), an open-source software 
+development framework for deﬁning cloud infrastructure-as-code with modern programming 
+languages, and deploying it through AWS CloudFormation. For more information about how to create and automate deployments on AWS using AWS 
+CloudFormation, refer to AWS CloudFormation Resources. Provisioning complete environments 18
+Development and Test on Amazon Web Services AWS Whitepaper
+In some cases, the project requirements clearly state the minimum performance metrics to be 
+met under heavy load conditions (for example, search results must be returned in under 100 
+milliseconds (ms) for up to 10,000 concurrent requests), and load tests are exercised to ensure that 
+the system can sustain the load within those limits. In Serverless architectures using AWS services such as AWS Lambda, Amazon API Gateway, AWS 
+Step Functions, and so on, load testing can help identify custom code in Lambda functions that 
+may not run eﬃciently as traﬃc scales up. You can also use Distributed Load Testing on AWS to automate 
+application testing, understand how it performs at scale, and ﬁx bottlenecks before releasing your 
+application. Load testing 19
+Development and Test on Amazon Web Services AWS Whitepaper
+Network load testing
+Testing an application or service for network load involves sending large numbers of requests to 
+the system being tested. With AWS, test teams can also perform network load testing on applications that run outside of 
+AWS. Having load test agents dispersed in diﬀerent Regions of AWS enables testing from diﬀerent 
+geographies; for example, to get a better understanding of the end user experience. Because you can end load-testing Amazon EC2 instances right after the test, you should transfer 
+log data to S3 for storage and later analysis. When you plan to run high volume network load tests directly from your EC2 instances to other 
+EC2 instances, follow the Amazon EC2 Testing Policy. Load testing for AWS
+Load testing an application running on AWS is useful to make sure that elasticity features are 
+correctly implemented. After initialization of the operating system running on Amazon 
+EC2 instances, additional services are initialized, such as web servers, application servers, memory 
+caches, middleware services, and so on. The initialization time of these diﬀerent services aﬀects 
+the scale-up delay, especially when additional software packages need to be pulled down from a 
+Network load testing 20
+Development and Test on Amazon Web Services AWS Whitepaper
+repository. You might also use it for scaling internal 
+groups of instances, such as consumers polling an Amazon SQS queue or workers and deciders 
+participating in an Amazon Simple Workﬂow Service (Amazon SWF) workﬂow. While you can provision Amazon EC2 instances on-demand and 
+discard them when the test is completed while only paying by the hour, there is an even more cost-
+eﬀective way to perform those tests using Amazon EC2 Spot Instances. The Spot Instance Price history for the past 90 days is available via the Amazon EC2 API or the 
+AWS Management Console. By testing the software more frequently, users can identify functional implementation errors 
+and user interface or application ﬂow misconceptions earlier, lowering the cost and impact of 
+Cost optimization with Spot instances 21
+Development and Test on Amazon Web Services AWS Whitepaper
+correcting them. Using some of the techniques described previously, AWS enables complete 
+automation of the process of provisioning new test environments and of disposing environments 
+no longer needed. While you can do side-by-side testing without automated environment provisioning, 
+using the automation techniques described above makes it easier to perform those tests whenever 
+Side-by-side testing 22
+Development and Test on Amazon Web Services AWS Whitepaper
+needed, taking advantage of the pay-as-you-go model of AWS. Fault-tolerance testing
+When AWS is the target production environment for the application you’ve developed, some 
+speciﬁc test practices provide insights into how the system will handle corner cases, such as 
+component failures. Some services 
+are inherently fault-tolerant, for example, Amazon S3, Amazon DynamoDB, Amazon SimpleDB, 
+Amazon SQS, Amazon Route 53, Amazon CloudFront, and so on. Other services such as Amazon 
+EC2, Amazon EBS, and Amazon RDS provide features that help architect fault-tolerant and highly 
+available systems. Many AWS customers run mission-critical applications on AWS, and they need to make sure their 
+architecture is fault tolerant. For example, you might end Amazon EC2 instances, and then test whether an Auto Scaling group is 
+working as expected and a replacement instance automatically provisioned. Fault-tolerance testing 23
+Development and Test on Amazon Web Services AWS Whitepaper
+Resource management
+With AWS, your development and test teams can have their own resources, scaled according to 
+their own needs. This role typically consists of:
+• Promoting the internal development and test practices described here
+• Developing and maintaining template AMIs and template AWS CloudFormation stacks with the 
+diﬀerent tools and platforms used in your organization
+• Collecting resource requests from project teams, and provisioning resources on AWS according to 
+your organization’s policies, including network conﬁguration (such as Amazon VPC) and security 
+conﬁgurations (such as Security Groups and IAM credentials)
+• Monitoring resource usage and charges using AWS Cost Explorer, and allocating these to team 
+budgets
+You can use the Service Catalog to achieve the tasks above or you might want to develop your own 
+internal provisioning and management portal for a tighter integration with internal processes. You 
+can do this by using one of the AWS SDKs, which allow programmatic access to resources running 
+on AWS. Cost allocation and multiple AWS accounts
+Some customers have found it helpful to create speciﬁc accounts for development and test 
+activities. To enable collaboration, AWS oﬀers a number of features that enable sharing of 
+resources across accounts, such as Amazon S3 objects, AMIs, and Amazon EBS snapshots. To separate out and allocate the cost for the various activities and phases of the development and 
+test cycle, AWS oﬀers various options. You can 
+Cost allocation and multiple AWS accounts 24
+Development and Test on Amazon Web Services AWS Whitepaper
+also consolidate multiple accounts using consolidated billing for AWS Organizations to simplify 
+costs and take advantage of quantity discounts with a single bill. Cost allocation and multiple AWS accounts 25
+Development and Test on Amazon Web Services AWS Whitepaper
+Conclusion
+Development and test practices require certain resources at certain times for the development 
+cycle. AWS oﬀers a cost-eﬀective alternative to traditional development and test infrastructures. You can start development environments on-demand; kick oﬀ builds when 
+needed, unconstrained by the availability of resources; provision test resources; and automatically 
+orchestrate entire test runs or campaigns. Your 
+project teams are free to use inexpensive capacity to perform any kind of tests or to experiment 
+with new ideas, with no upfront expenses or long-term commitments, making AWS a platform of 
+choice for development and test. 26
+Development and Test on Amazon Web Services AWS Whitepaper
+Contributors
+The following individuals and organizations contributed to this document:
+• Rakesh Singh, Sr. Technical Account Manager, AMER-World Wide Public Sector
+• Carlos Conde
+• Attila Narin
+27
+Development and Test on Amazon Web Services AWS Whitepaper
+Further reading
+• Developer Tools on AWS
+• How AWS Pricing Works (whitepaper)
+• AWS Architecture Center
+• AWS Whitepapers & Guides
+28
+Development and Test on Amazon Web Services AWS Whitepaper
+Document revisions
+To be notiﬁed about updates to this whitepaper, subscribe to the RSS feed. November 2, 2012
+29
+Development and Test on Amazon Web Services AWS Whitepaper
+Notices
+Customers are responsible for making their own independent assessment of the information in 
+this document. This document: (a) is for informational purposes only, (b) represents current AWS 
+product oﬀerings and practices, which are subject to change without notice, and (c) does not create 
+any commitments or assurances from AWS and its aﬃliates, suppliers or licensors. The responsibilities and liabilities of AWS to its customers are controlled by 
+AWS agreements, and this document is not part of, nor does it modify, any agreement between 
+AWS and its customers. Contents
+Introduction 1
+Development phase 2
+Source code repository 3
+Project management tools 3
+On-demand development environments 6
+Integrating with AWS APIs and IDE enhancements 9
+Build phase 10
+Schedule builds 10
+On-demand builds 10 Storing build artifacts 12
+Testing phase 13
+Automating test environments 13
+Load testing 15
+User acceptance testing 18
+30
+Development and Test on Amazon Web Services AWS Whitepaper
+Side-by-side testing 19
+Fault-tolerance testing 20
+Resource management 21
+Cost allocation and multiple AWS accounts 21
+Conclusion 22
+Contributors 23
+Further reading 23
+Document revisions 23
+31
+Development and Test on Amazon Web Services AWS Whitepaper
+AWS Glossary
+For the latest AWS terminology, see the AWS glossary in the AWS Glossary Reference.
